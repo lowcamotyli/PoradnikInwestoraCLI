@@ -11,9 +11,6 @@ function BacktestProgress({ agentData }: { agentData: Record<string, any> }) {
   if (!backtestAgent) return null;
   
   // Get the latest backtest result from the backtest results array
-  const backtestResults = backtestAgent.backtestResults || [];
-  const latestBacktestResult = backtestResults.length > 0 ? backtestResults[backtestResults.length - 1] : null;
-  
   return (
     <Card className="bg-transparent mb-4">
       <CardHeader>
@@ -156,8 +153,6 @@ function BacktestResults({ outputData }: { outputData: any }) {
     return null;
   }
 
-  console.log("outputData", outputData);
-  
   if (!outputData.performance_metrics) {
     return (
       <Card className="bg-transparent mb-4">
@@ -252,7 +247,7 @@ function BacktestResults({ outputData }: { outputData: any }) {
                 <div className="flex justify-between">
                   <span>Long/Short Ratio:</span>
                   <span className="font-medium">
-                    {performance_metrics.long_short_ratio === Infinity || performance_metrics.long_short_ratio === null ? '∞' : performance_metrics.long_short_ratio.toFixed(2)}
+                    {performance_metrics.long_short_ratio === Infinity || performance_metrics.long_short_ratio === null ? 'Inf' : performance_metrics.long_short_ratio.toFixed(2)}
                   </span>
                 </div>
               )}
@@ -385,7 +380,7 @@ function BacktestPerformanceMetrics({ agentData }: { agentData: Record<string, a
           <div className="text-center">
             <div className="text-xs text-muted-foreground">Long/Short Ratio</div>
             <div className="font-sm">
-              {latestPeriod.long_short_ratio === Infinity || latestPeriod.long_short_ratio === null ? '∞' : latestPeriod.long_short_ratio?.toFixed(2)}
+              {latestPeriod.long_short_ratio === Infinity || latestPeriod.long_short_ratio === null ? 'Inf' : latestPeriod.long_short_ratio?.toFixed(2)}
             </div>
           </div>
         </div>
