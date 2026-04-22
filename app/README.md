@@ -110,6 +110,7 @@ FINANCIAL_DATASETS_API_KEY=your-financial-datasets-api-key
 ```
 
 Alternatively, if you have local subscription-based Codex access, you can skip `OPENAI_API_KEY`, run `codex login`, and select a `Codex CLI` model in the app.
+You may still need `FINANCIAL_DATASETS_API_KEY` for non-free tickers. The repo docs call out `AAPL`, `GOOGL`, `MSFT`, `NVDA`, and `TSLA` as the free set.
 
 4. Install Poetry (if not already installed):
 ```bash

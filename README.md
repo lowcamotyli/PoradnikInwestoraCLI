@@ -94,6 +94,8 @@ codex login
 
 This runs model calls through local `codex exec` instead of the OpenAI API key flow.
 
+You may still need `FINANCIAL_DATASETS_API_KEY` for stock data. According to this project's docs, data for `AAPL`, `GOOGL`, `MSFT`, `NVDA`, and `TSLA` is available without that key, but other tickers require it.
+
 ## How to Run
 
 ### ⌨️ Command Line Interface

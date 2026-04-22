@@ -3,7 +3,7 @@ import { api } from '@/services/api';
 export interface LanguageModel {
   display_name: string;
   model_name: string;
-  provider: "Anthropic" | "DeepSeek" | "Google" | "Groq" | "OpenAI";
+  provider: string;
 }
 
 // Cache for models to avoid repeated API calls
@@ -33,7 +33,13 @@ export const getModels = async (): Promise<LanguageModel[]> => {
 export const getDefaultModel = async (): Promise<LanguageModel | null> => {
   try {
     const models = await getModels();
-    return models.find(model => model.model_name === "gpt-4.1") || models[0] || null;
+    return (
+      models.find(model => model.provider === "Codex CLI" && model.model_name === "gpt-5.4") ||
+      models.find(model => model.provider === "Codex CLI") ||
+      models.find(model => model.model_name === "gpt-4.1") ||
+      models[0] ||
+      null
+    );
   } catch (error) {
     console.error('Failed to get default model:', error);
     return null;

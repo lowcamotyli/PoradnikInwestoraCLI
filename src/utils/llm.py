@@ -2,7 +2,7 @@
 
 import json
 from pydantic import BaseModel
-from src.llm.models import get_model, get_model_info
+from src.llm.models import get_default_model_config, get_model, get_model_info
 from src.utils.progress import progress
 from src.graph.state import AgentState
 
@@ -35,8 +35,7 @@ def call_llm(
         model_name, model_provider = get_agent_model_config(state, agent_name)
     else:
         # Use system defaults when no state or agent_name is provided
-        model_name = "gpt-4.1"
-        model_provider = "OPENAI"
+        model_name, model_provider = get_default_model_config()
 
     # Extract API keys from state if available
     api_keys = None
@@ -137,8 +136,9 @@ def get_agent_model_config(state, agent_name):
             return model_name, model_provider.value if hasattr(model_provider, 'value') else str(model_provider)
     
     # Fall back to global configuration (system defaults)
-    model_name = state.get("metadata", {}).get("model_name") or "gpt-4.1"
-    model_provider = state.get("metadata", {}).get("model_provider") or "OPENAI"
+    default_model_name, default_model_provider = get_default_model_config()
+    model_name = state.get("metadata", {}).get("model_name") or default_model_name
+    model_provider = state.get("metadata", {}).get("model_provider") or default_model_provider
     
     # Convert enum to string if necessary
     if hasattr(model_provider, 'value'):

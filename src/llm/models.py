@@ -1,5 +1,6 @@
 import os
 import json
+import shutil
 from langchain_anthropic import ChatAnthropic
 from langchain_deepseek import ChatDeepSeek
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -115,6 +116,17 @@ LLM_ORDER = [model.to_choice_tuple() for model in AVAILABLE_MODELS]
 
 # Create Ollama LLM_ORDER separately
 OLLAMA_LLM_ORDER = [model.to_choice_tuple() for model in OLLAMA_MODELS]
+
+
+def is_codex_cli_available() -> bool:
+    return shutil.which("codex") is not None
+
+
+def get_default_model_config() -> tuple[str, str]:
+    """Prefer local Codex CLI when available, otherwise fall back to OpenAI defaults."""
+    if is_codex_cli_available():
+        return "gpt-5.4", ModelProvider.CODEX_CLI.value
+    return "gpt-4.1", ModelProvider.OPENAI.value
 
 
 def get_model_info(model_name: str, model_provider: str) -> LLMModel | None:

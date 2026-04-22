@@ -15,6 +15,7 @@ from src.utils.visualize import save_graph_as_png
 from src.cli.input import (
     parse_cli_inputs,
 )
+from src.llm.models import get_default_model_config
 
 import argparse
 from datetime import datetime
@@ -25,6 +26,8 @@ import json
 load_dotenv()
 
 init(autoreset=True)
+
+DEFAULT_MODEL_NAME, DEFAULT_MODEL_PROVIDER = get_default_model_config()
 
 
 def parse_hedge_fund_response(response):
@@ -50,8 +53,8 @@ def run_hedge_fund(
     portfolio: dict,
     show_reasoning: bool = False,
     selected_analysts: list[str] = [],
-    model_name: str = "gpt-4.1",
-    model_provider: str = "OpenAI",
+    model_name: str = DEFAULT_MODEL_NAME,
+    model_provider: str = DEFAULT_MODEL_PROVIDER,
 ):
     # Start progress tracking
     progress.start()

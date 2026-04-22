@@ -255,6 +255,11 @@ export function ApiKeysSettings() {
           Configure API endpoints and authentication credentials for financial data and language models.
           Changes are automatically saved.
         </p>
+        <p className="text-sm text-muted-foreground mt-2">
+          If you use `Codex CLI`, you do not need `OPENAI_API_KEY` for model calls. You may still need
+          `FINANCIAL_DATASETS_API_KEY` for market data, except for the free ticker set: `AAPL`, `GOOGL`,
+          `MSFT`, `NVDA`, and `TSLA`.
+        </p>
       </div>
 
       {/* Error Message */}

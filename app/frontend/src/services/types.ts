@@ -4,6 +4,14 @@ export enum ModelProvider {
   ANTHROPIC = 'Anthropic',
   GROQ = 'Groq',
   OLLAMA = 'Ollama',
+  DEEPSEEK = 'DeepSeek',
+  GOOGLE = 'Google',
+  OPENROUTER = 'OpenRouter',
+  KIMI = 'Kimi',
+  GIGACHAT = 'GigaChat',
+  XAI = 'xAI',
+  AZURE_OPENAI = 'Azure OpenAI',
+  CODEX_CLI = 'Codex CLI',
 }
 
 export interface AgentModelConfig {
